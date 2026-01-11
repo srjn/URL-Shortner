@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>URL Shortener</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<div class="container">
+    <h1>URL Shortener</h1>
+    <form method="post" action="/shorten">
+        <input name="url" placeholder="Enter URL" required/>
+        <button type="submit">Shorten</button>
+    </form>
+
+    <div class="result">
+        <p th:if="${shortUrl}">Shortened: <a th:href="${shortUrl}" th:text="${shortUrl}"></a></p>
+        <p th:if="${error}" class="error" th:text="${error}"></p>
+    </div>
+</div>
+</body>
+</html>
